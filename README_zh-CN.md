@@ -7,7 +7,7 @@
 
 [![skills.sh](https://skills.sh/b/Celec7/good-calls)](https://skills.sh/Celec7/good-calls)
 
-一组经过实际开发经验筛选、由 Agent 按需调用、旨在改善软件工程判断的二十个独立技能。原名 Beyond Code。
+一组经过实际开发经验筛选、由 Agent 按需调用、旨在改善软件工程判断的二十二个独立技能。原名 Beyond Code。
 
 [English](README.md) | 中文
 
@@ -85,9 +85,11 @@ Agent 与开发者应当保留对开发过程的完全自主权。一个简单�
 | --- | --- | --- |
 | [clarify](skills/clarify/SKILL.md) | 澄清问题、结果和范围中的关键歧义 | 自主 |
 | [codebase-design](skills/codebase-design/SKILL.md) | 安排责任与复杂性，设计有用的接口 | 自主 |
+| [frontend-ui](skills/frontend-ui/SKILL.md) | 判断用户可见界面的布局、复用、交互状态、响应式行为与真实渲染证据 | 自主 |
 | [plan](skills/plan/SKILL.md) | 组织可验证切片、依赖与分阶段迁移 | 自主 |
 | [tdd](skills/tdd/SKILL.md) | 一次一个行为，建立红绿重构循环 | 自主 |
 | [debug](skills/debug/SKILL.md) | 用证据区分原因，再修复行为 | 自主 |
+| [performance](skills/performance/SKILL.md) | 在不作未经验证声明的前提下测量并改善延迟、吞吐、内存与资源占用 | 自主 |
 | [simplify](skills/simplify/SKILL.md) | 理解复杂性承担的责任，再移除多余负担 | 自主 |
 | [test-reliability](skills/test-reliability/SKILL.md) | 控制时序、隔离、资源归属和清理 | 自主 |
 | [code-review](skills/code-review/SKILL.md) | 独立检查需求、实现和证据 | 自主 |

@@ -31,7 +31,19 @@ When a proposal is declined:
 
 ## Supersession
 
-When a new decision reverses or alters an earlier record:
-1. Author a new ADR rather than rewriting the old record into a different decision.
-2. Cross-link both records explicitly.
-3. For historical consolidation and archiving, use [adr-archive](../../adr-archive/SKILL.md).
+Every new or updated record triggers a scoped audit of active records covering the same decision, mechanism, or rejected alternative. Classify full or partial supersession while writing.
+
+For full absorption:
+1. Preserve every unique rationale, alternative considered, and constraint from the older record in the successor.
+2. Repair all inbound links to target the successor.
+3. Archive or remove the superseded record in the same change.
+
+For partial supersession:
+1. Keep both records current and cross-link them explicitly, stating which part of the decision each owns.
+2. Do not archive or delete either record while any part remains active.
+
+When a proposal partly supersedes an earlier record, classify each part separately. Keep unresolved parts proposed rather than marking the whole proposal decided.
+
+Archived records are frozen historical snapshots, not current authority. Once archived, never edit the record's body, translation, formatting, or outbound links; do not repair its outbound links even when a target moves. Active prose inbound links point to current authority or explicitly to the archived snapshot.
+
+For bulk corpus audits and archiving, use [adr-archive](../../adr-archive/SKILL.md).

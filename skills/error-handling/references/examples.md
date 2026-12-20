@@ -73,3 +73,35 @@ Adapted for this suite from the DeepSeek Harness error-handling discipline. Each
 **Problem:** The user learns nothing when reporting fails.
 
 **Safer:** Provide an independent fallback, such as default-enabled accessible logs. Persistent invalid state needs persistent visibility.
+
+## Empty catch without state proof
+
+**Pattern:** `try { commitPartial(); } catch { /* ignore */ }` with no proof that every failure leaves the transaction or record valid.
+
+**Problem:** A caught failure may leave a partial write or ambiguous durable state. Ignoring it reports success while callers cannot act.
+
+**Safer:** Scope the try to one operation, name the expected failure, and record why the owner state remains valid for every failure. If only part of a failure class is acceptable, test by type or code and rethrow the rest. Otherwise roll back, mark the outcome unknown, or surface it.
+
+## Losing structured identity at a worker boundary
+
+**Pattern:** A worker catches an error, posts `error.message` to the parent, and the parent constructs a generic `Error(message)`.
+
+**Problem:** The error class, machine code, structured fields, and cause vanish. The parent cannot route handling by type or code and cannot attribute the original failure.
+
+**Safer:** Transport `name`, machine code, structured details, and the cause chain in a versioned envelope. Reconstruct the owning class through a registry or factory keyed by code; preserve unknown codes rather than downgrading to a generic class. Keep display text separate from machine identity.
+
+## Renaming an externally observed code as a refactor
+
+**Pattern:** A refactor renames a persisted or publicly observed error code because the internal class name changed.
+
+**Problem:** External consumers and stored records still match the old code. The rename silently breaks handling and compatibility.
+
+**Safer:** Treat persisted and externally observed codes as compatibility promises. Keep the existing code mapped to the new class, or provide a compatibility period and migration before changing it. Raising a new class does not require changing an existing public machine code.
+
+## Treating cancellation and cleanup failures as one error
+
+**Pattern:** A `catch` collapses cancellation, cleanup failure, and the operation's failure into one ordinary error, or folds a cleanup failure into cancellation.
+
+**Problem:** Callers cannot tell whether work was cancelled, whether the operation failed, or whether resources failed to release. Cleanup failures disappear and cancellation loses its distinct meaning.
+
+**Safer:** Keep cancellation as its own failure identity. Let cleanup failures keep their own identity and report them rather than folding them into cancellation or the operation's failure.

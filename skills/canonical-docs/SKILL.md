@@ -33,6 +33,8 @@ Never dump information into the nearest file. Locate the single authoritative ho
 - **Procedures and guides:** cookbooks with ordered steps and verification checks; never mix with reference lookup.
 - **Task and working state:** conversational context or ephemeral work files; never commit task state into formal documentation.
 
+Generated docs, catalogs, and sites are tested projections, never second copies. Edit the canonical source, trace every consumer before editing, update manifests and inbound links atomically, and regenerate. A sentence extracted into a generated summary must be complete for that output.
+
 See [the documentation tiers reference](references/documentation-tiers.md) for full taxonomy details.
 
 ### Document current state only
@@ -42,10 +44,19 @@ Documentation describes how the system behaves right now at HEAD. It is not a ch
 - **Never write change narration:** phrases like "previously", "in this update we added", "was changed to avoid", or "fixed an issue where" belong in Git commit messages or PR descriptions, never maintained documentation.
 - **Never add status annotations:** labels such as "(implemented!)", "(new in v2)", or "(planned for next sprint)" rot quickly. State current behavior as a present-tense fact.
 - **Never hand-restate code:** do not manually copy type definitions, parameter tables, or CLI option lists that source code, JSDoc, or automated generators already provide.
+- **Summaries describe capability:** the summary describes what the subject lets a reader do (capability or outcome), not its internal role, type, registration, or component identity.
 
 ### Place before writing
 
 Identify the reader and the exact operation the text helps them perform. Extend an existing owner before creating a new document. If no structure exists, offer a few proportionate options (such as a root README, module READMEs, and `docs/`) and establish it after the user chooses.
+
+### Size for retrieval
+
+There is no universal word limit for exhaustive references. Measure entry-path length, unrelated material scanned for one lookup, the largest section, heading count, and page size. Split by domain owner when lookup cost is high. Ceilings are guardrails, not reduction targets; a page at or below target keeps headroom.
+
+### Scratch boundary
+
+Partial ideas, undecided directions, and measured scratch artifacts stay only in an explicitly marked non-authoritative area. All canonical sections remain polished current-state prose.
 
 ### Incident records
 
@@ -53,10 +64,17 @@ Own the postmortem tier: a backward-looking record of a defect that reached a us
 
 ### Verify and maintain
 
-Check behavior claims against current code, and run documented operations before publishing. State verification limits rather than claiming an unobserved result. Never document a known defect as intended behavior merely to reconcile text with code.
+Run every new or changed documented command, config snippet, and example against the current checkout; record exact observed output, warnings, and failure modes. Delete unreproducible claims or name the verification owner; never carry a claim from memory or a neighboring component. When a claim fails, fix the claim or behavior, not the test. State verification limits rather than claiming an unobserved result. Never document a known defect as intended behavior merely to reconcile text with code.
 
 ## Validate and report
 
 - Confirm every changed claim has one home and no change narration was introduced.
 - Run relevant documentation checks and inspect final text for factual accuracy.
 - Report verification limits, deliberate keeps, and any unresolved drift.
+
+## References
+
+- [Documentation tiers](references/documentation-tiers.md)
+- [Incident records](references/incident-records.md)
+- [Documentation tree template](templates/documentation-tree.md)
+- [Writing quality](references/writing-quality.md)

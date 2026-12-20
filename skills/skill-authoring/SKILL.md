@@ -30,11 +30,11 @@ The description is read to decide whether to load the skill. State the triggerin
 
 ### Keep the body short, load detail on demand
 
-State the core principle and the decision points in `SKILL.md`. Move worked examples and calibration to `references/`, reusable skeletons to `templates/`, and tools to `scripts/`. The body must say where the deferred resource is.
+State the core principle and the decision points in `SKILL.md`. Move worked examples and calibration to `references/`, reusable skeletons to `templates/`, and tools to `scripts/`. Link every `references/` and `templates/` resource directly from `SKILL.md`; no deep reference chains. A skill with several references may add a short symptom-to-owner decision table.
 
 ### Give one owner to each fact
 
-Link the skill that owns a rule instead of restating it. Do not inline project commands or paths; name the binding by role and resolve it from the project's documentation. Prefer extending an existing owner over adding a parallel skill.
+Link the skill that owns a rule instead of restating it. Do not inline project commands or paths; name the binding by role and resolve it from the project's documentation. Prefer extending an existing owner over adding a parallel skill. Stop at a sub-decision owned by another skill or project owner and name that owner rather than adjudicating it here.
 
 ### State the guardrails
 
@@ -50,14 +50,19 @@ Treat a skill change like a behavior change.
 
 Do not batch-author skills without testing each. A skill is prose until a test shows it changes behavior.
 
+- Every new gate or checker needs a valid fixture and an invalid fixture that proves the gate can fail.
+- Every edited skill needs a baseline-before-change and a same-scenario after-change check.
+- The report separates executed evidence from unverified cases; a missing required surface or fixture is a gap, not a pass.
+
 ### Adopt an external methodology by extracting, not copying
 
-Classify each source section as portable method, project binding, or local calibration. Keep the method, replace literal facts with named roles, and keep calibration in `references/`. Extend an existing owner before adding a new skill, then test the result.
+Classify each source section as portable method, project binding, or local calibration. Keep the method, name Binding by role, keep Calibration in `references/`, and copy no repository-specific facts or workflow mechanisms. Extend an existing owner before adding a new skill, then test the result.
 
 ## Validate and report
 
 - Check the frontmatter, the trigger-only description, and every relative link.
 - Report the baseline behavior, the change, and the post-change evidence.
+- Separate executed evidence from unverified cases; never describe a skipped or pending check as passing.
 - Keep each change reviewable on its own.
 
 ## References

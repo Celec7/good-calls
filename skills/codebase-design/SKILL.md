@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Use when designing or evaluating module responsibilities, interfaces, state ownership, or abstractions, especially when callers must understand internal mechanics.
+description: Use when designing or evaluating module responsibilities, interfaces, state ownership, or abstractions, or choosing whether new code or a dependency earns its place, especially when callers must understand internal mechanics.
 ---
 
 # Codebase Design
@@ -21,6 +21,14 @@ An interface includes everything a caller must know: inputs and results, orderin
 - **Authorization:** design discussion alone does not authorize code changes. An incidental design opportunity does not widen the task.
 
 ## Method
+
+### Reuse before adding
+
+Read the touched code and conventions; choose the first rung that fully solves the task: does it need to exist; existing codebase helper, component, service, or pattern; standard library or platform capability; installed dependency; clear one-line implementation; minimum code. A project component beats a native widget; native or platform capability beats a new dependency; never add a dependency for a few lines.
+
+A one-liner that needs decoding is not short. Keep existing layers, interfaces, and conventions. Moved or merged code keeps its error handling and validation. Equal-size options choose the one correct on edge cases.
+
+A deliberate shortcut names its ceiling and upgrade trigger in the project's existing TODO or debt convention; if none exists, use a one-line local comment. Do not create a ledger or status process. Never cut validation at trust boundaries, data-loss handling, security, accessibility, real-hardware calibration, or explicitly requested behavior.
 
 ### Start with a real caller
 

@@ -134,7 +134,9 @@ function checkSkill(root, name, err, warn) {
     for (const entry of readdirSync(subDir)) {
       const relPath = sub + "/" + entry;
       if (allText.indexOf(relPath) < 0) {
-        warn("RESOURCE_UNLINKED", join(subDir, entry), "resource " + relPath + " is not referenced from the skill Markdown", "Link it from SKILL.md or a reference.");
+        warn("RESOURCE_UNLINKED", join(subDir, entry), "resource " + relPath + " is not referenced from the skill Markdown", "Link it directly from SKILL.md.");
+      } else if (text.indexOf(relPath) < 0) {
+        warn("RESOURCE_INDIRECT", join(subDir, entry), "resource " + relPath + " is referenced only indirectly, not from SKILL.md", "Link it directly from SKILL.md.");
       }
     }
   }

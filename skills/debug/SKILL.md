@@ -11,6 +11,7 @@ This skill is guidance, not a script. Make each investigation reduce uncertainty
 
 - Designing the failure behavior itself, rather than explaining an observed wrong behavior. Use [error-handling](../error-handling/SKILL.md).
 - A test that passes or fails inconsistently with no product symptom. Use [test-reliability](../test-reliability/SKILL.md).
+- Correct behavior that is slow or resource-heavy. Use [performance](../performance/SKILL.md).
 - A behavior that is merely undesired but correct. That is a change request, not a defect.
 
 ## Inputs and authorization
@@ -37,11 +38,11 @@ The crash site is not necessarily the defect, and "root cause" does not always m
 
 For each plausible cause, name an observation that would support or contradict it. Change one meaningful factor at a time. Target instrumentation at the distinction between hypotheses; avoid logging everything. Redact secrets in captured evidence.
 
-After a failed attempt, update the explanation before adding another patch. Narrow the case, compare paths, or reconsider the expected behavior when progress stalls. For slowness, measure a representative baseline and profile the suspected work before optimizing.
+After a failed attempt, update the explanation before adding another patch. Narrow the case, compare paths, or reconsider the expected behavior when progress stalls. For correct behavior that is slow or resource-heavy, use [performance](../performance/SKILL.md).
 
 ### Repair and verify
 
-When repair is authorized, make the smallest change that explains and removes the failure mechanism. Defaults, retries, and degradation need contractual justification; silent success after an unexpected error does not handle it. Run the original case and relevant adjacent checks. A regression test must catch the defect, not merely execute new lines. Repeated success alone does not prove an intermittent cause removed. Remove task-owned instrumentation and disposable experiments.
+When repair is authorized, list every caller of a changed function before editing and fix the shared root cause once so affected callers are covered. Move or merge code only while preserving existing error handling and validation. Make the smallest change that explains and removes the failure mechanism. Defaults, retries, and degradation need contractual justification; silent success after an unexpected error does not handle it. Run the original case and relevant adjacent checks. A regression test must catch the defect, not merely execute new lines. Repeated success alone does not prove an intermittent cause removed. Remove task-owned instrumentation and disposable experiments.
 
 ## Validate and report
 

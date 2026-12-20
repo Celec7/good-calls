@@ -139,3 +139,13 @@ test("unlinked resource is a warning only", () => {
   const r = checkRoot(suite(files));
   assert.ok(codes(r, "warnings").includes("RESOURCE_UNLINKED"));
 });
+
+test("indirect resource link warns", () => {
+  const files = baseFiles({ alpha: { body: "See [a](references/a.md)." } });
+  files["skills/alpha/references/a.md"] = "See [b](../references/b.md).\n";
+  files["skills/alpha/references/b.md"] = "# B\n";
+  const r = checkRoot(suite(files));
+  assert.deepEqual(r.errors, []);
+  assert.ok(codes(r, "warnings").includes("RESOURCE_INDIRECT"));
+  assert.ok(!codes(r, "warnings").includes("RESOURCE_UNLINKED"));
+});

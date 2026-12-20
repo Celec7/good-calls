@@ -141,3 +141,55 @@ Enumerate the propositions before trimming. Each trap below is a real caught reg
 **Over-trimmed:** "The ceiling is 4 MiB; the largest module is 3.1 MiB."
 
 **Balanced:** keep "measured". Without it, nobody re-measures before raising the ceiling.
+
+## Terms are not banned words
+
+**Wrong:** replace every `contract`, `boundary`, `surface`, `seam`, `gate`, and `vocabulary` with a vaguer synonym merely because the word sounds abstract.
+
+**Better:** ask whether the exact rule, API, timing, or failure states the fact better. "The parse boundary rejects empty input before decoding" may beat "the parser checks input". Keep `contract` when the obligation and its parties are the fact.
+
+**Why:** these terms are prompts to be precise, not a ban list. Removing an exact technical subject weakens the proposition.
+
+## Restoring a missing contract
+
+**Wrong:** shorten "Cancellation stops accepting new work, lets in-flight items finish, and reports their outcomes to the caller" to "Cancellation stops work", because trimming looks like editing.
+
+**Better:** restore or add the missing clauses when the code and types do not carry them: what happens to in-flight work and what the caller observes.
+
+**Why:** editing is not one-way shortening. If code, types, or structure cannot carry a required contract, the prose must state it.
+
+## Borderline versions
+
+**Original:** "Retries stop after three attempts."
+
+**Version A:** "Retries stop after three attempts and surface the last failure to the caller." Preserves the failure outcome, adding a proposition the original implied through the caller's use.
+
+**Version B:** "Retries stop after three attempts." Keeps only the stated bound.
+
+**Decision:** the case is borderline only if both versions preserve complete propositions and trade accepted principles such as explicitness against minimalism. Automatic mode makes the clear edit and reports a genuine borderline case without weakening a proposition. Interactive mode groups analogous passages, shows two or three viable versions, recommends one, states the factual or structural difference, and records the learned principle in calibration without session narration.
+
+**Why:** a borderline case needs two defensible complete-proposition versions, not one good version and one distractor.
+
+## An unsupported strong public claim narrowed to enforced scope
+
+**Wrong:** keep "Secure and never leaks data" because marketing asked for it, or rewrite it as "designed with security in mind" while behavior is unchanged.
+
+**Better:** check enforcement and tests. If the claim is unsupported and the behavior is unintended, fix the behavior or narrow the claim to what is enforced and tested, such as the specific access controls and encryption that have tests. Name the unresolved security-disclosure decision for the owner.
+
+**Why:** strong claims require code enforcement plus a test or an authoritative external source. Wording that obscures a behavior gap is not a fix.
+
+## Public history disclosure that removal does not erase
+
+**Wrong:** remove a leaked credential-shaped sample from the current page and report the issue resolved.
+
+**Better:** replace the sample and report the exposure across public history, branch and PR metadata, packages, screenshots, and recordings. A later removal does not erase accessible history.
+
+**Why:** public history and published artifacts are in scope for disclosure. Removing the visible copy does not remove the disclosure already available.
+
+## A scope sentence is functional, not decorative
+
+**Wrong:** delete "This skill is guidance, not a checklist or a script" as filler, or duplicate it in every paragraph.
+
+**Better:** keep the scope sentence once where it changes how the reader applies the rest of the document: it states the mode of use and prevents mechanical checklist application.
+
+**Why:** a sentence is not decorative when it carries a scope proposition. Trim only what carries no operational fact, invariant, or constraint.

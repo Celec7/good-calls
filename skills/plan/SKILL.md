@@ -22,6 +22,10 @@ This skill is guidance, not a script. Plan observable progress. Make the next sl
 
 Use the goal, constraints, and decisions already available. Expose an unresolved design choice instead of hiding it inside an implementation step.
 
+### Scope map before slicing
+
+List every place the change must reach: callers, tests, fixtures, config, and exports. State what it could break or expose. Extra features are not scope. A clear local edit needs only a one-sentence change and check; do not force a full plan. When the question is whether new code or a dependency is warranted, use [codebase-design](../codebase-design/SKILL.md) rather than deciding here.
+
 ### Slice through behavior
 
 Prefer a tracer bullet: a narrow path from input to useful result through the necessary layers. Give each slice its result, responsibilities, evidence of completion, and genuine prerequisites. Cover the intended outcome across the slices without prescribing every function.

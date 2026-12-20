@@ -12,7 +12,7 @@ This skill is guidance, not a script. Preserve reasons a future maintainer canno
 - Temporary task state, execution plans, or work logs. Use [plan](../plan/SKILL.md) or conversation context.
 - Current system explanations or defect incident postmortems. Use [canonical-docs](../canonical-docs/SKILL.md).
 - Establishing or changing a project ADR storage convention. Use [adr-setup](../adr-setup/SKILL.md).
-- Pruning, consolidating, or archiving historical records. Use [adr-archive](../adr-archive/SKILL.md).
+- Bulk corpus audits, pruning, or archiving beyond a new record's scoped supersession check. Use [adr-archive](../adr-archive/SKILL.md).
 - Fine-tuning record prose and sentence contracts. Use [prose-standard](../prose-standard/SKILL.md).
 
 ## Inputs and authorization
@@ -22,7 +22,9 @@ This skill is guidance, not a script. Preserve reasons a future maintainer canno
 
 ## Method
 
-Search for an existing owner first. A new record warrants a scoped search for active records about the same choice, mechanism, or rejected alternative. Update the owner when it is the same decision; when the choice changes, create a successor and link both records.
+Every new or updated record triggers a scoped audit of active records covering the same decision, mechanism, or rejected alternative. Classify full or partial supersession while writing: for full absorption, preserve every unique rationale, alternative, and constraint, repair inbound links, and archive or remove the superseded record in the same change; for partial supersession, keep both current and cross-linked. Do not defer a known match. Update the owner when it is the same decision; when the choice changes, create a successor and link both records.
+
+Judge records by future decision value, not word count, age, or implementation footprint. A mechanical refactor can still establish a lasting naming, compatibility, or ownership rule.
 
 ### Creating a proposal
 

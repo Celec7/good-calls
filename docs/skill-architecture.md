@@ -87,9 +87,11 @@ Skills form two classes.
 Rules:
 
 - One judgment, one owner. A domain skill links a foundation skill instead of restating its rule.
+- `When not to use` owns invocation boundaries; inside a task, a sub-decision owned by another skill or project owner is named and stopped rather than adjudicated.
 - Domain skills may depend on foundation skills. Foundation skills never depend on domain skills.
 - There is no router skill and no required invocation chain. A task may enter at any skill.
 - Dependencies are plain Markdown links. Do not force-load with `@`.
+- Each `references/` and `templates/` resource must be linked directly from `SKILL.md` (one hop); a skill with several references may use a short symptom-to-owner decision table.
 
 ## 6. Invocation policy
 
@@ -101,10 +103,11 @@ Invoking a skill never widens the task and never grants implementation permissio
 
 Every skill ends with Validate and report. The shared contract:
 
-- Distinguish executed evidence from assumed or inherited evidence.
+- Every evidence item records the claim it supports, code/input revision, environment, and inspected scope. Reuse it only while all remain applicable; retarget, merge, history rewrite, or a relevant edit invalidates dependent evidence.
+- Separate direct or executed evidence from partial, indirect, fixture, or assumed evidence. A fixture or test does not prove an actual user-visible surface; a missing required surface is a gap, not a pass. Never fabricate a missing baseline.
 - Prefer the smallest check that would fail for the regression at hand.
-- Reuse evidence only while its code and inputs remain applicable.
-- Report what remains unverified. Never describe a skipped or pending check as passing.
+- For a guard or checker, test a valid case and an invalid case that proves the gate can fail. Coverage or a green count alone is not proof of correctness.
+- Scale required checks to affected surface and regression risk. Optional records or documents never replace required inspection. Report skipped, pending, and unverified work; never claim complete coverage or acceptance beyond the inspected scope.
 - When a rule can be checked mechanically, ship a gate and keep the skill for judgment.
 
 ## 8. Authoring workflow
@@ -126,12 +129,12 @@ The extraction procedure is owned by [skill-authoring](../skills/skill-authoring
 
 ## 11. Current state and gaps
 
-The suite has twenty host-agnostic skills. Against this contract:
+The suite has twenty-two host-agnostic skills. Against this contract:
 
 - Bindings resolve from existing project documentation, so the suite ships no separate profile. This repository has no build, test, or lint entry points of its own; its conventions live in `README.md` and this document.
-- Foundation skills now own reasoning-leakage removal (`trim-reasoning-leakage`), the sentence-level prose contract (`prose-standard`), failure semantics (`error-handling`), and skill authoring (`skill-authoring`). Each carries calibration examples under its `references/`. Evidence and verification remains a document-level contract plus each skill's Validate and report section.
-- The domain and mode skills have been migrated to the contract: each has a boundaries section, an inputs-and-authorization section, a method region, and a closing section, and each links the foundation skills instead of restating them.
-- Behavioral testing has covered the four foundation skills with before-and-after subagent runs. The migrated skills are validated structurally, not behaviorally.
+- Foundation skills own reasoning-leakage removal (`trim-reasoning-leakage`), the sentence-level prose contract and public claims (`prose-standard`), failure semantics (`error-handling`), and skill authoring (`skill-authoring`). Each carries calibration examples under its `references/`. Evidence and verification remains a document-level contract plus each skill's Validate and report section.
+- The domain and mode skills follow the contract: each has a boundaries section, an inputs-and-authorization section, a method region, and a closing section, and each links the foundation skills instead of restating them. The domain set includes `frontend-ui` for rendered interface judgment and `performance` for measured performance work.
+- Behavioral testing has covered `skill-authoring`, `plan`, `codebase-design`, `simplify`, `debug`, `code-review`, `test-reliability`, `error-handling`, `canonical-docs`, `prose-standard`, `adr`, `adr-archive`, `frontend-ui`, and `performance` with baseline-before-change and same-scenario after-change subagent runs. The remaining skills are validated structurally, not behaviorally.
 
 ## 12. Validating the contract
 
@@ -151,11 +154,13 @@ A task may enter at any stage. The transitions below are typical, not a required
 | Stage | Primary skills | Cross-cutting |
 | --- | --- | --- |
 | Frame | `clarify`, or `grilling` for open exploration | |
-| Design | `codebase-design` | |
+| Design | `codebase-design`, `frontend-ui` | |
 | Plan | `plan` | |
-| Implement and harden | the agent's own work, with `tdd`, `debug`, `error-handling`, `test-reliability`, `simplify` | `prose-standard`, `trim-reasoning-leakage` |
+| Implement and harden | the agent's own work, with `tdd`, `debug`, `error-handling`, `test-reliability`, `simplify`, `performance`, `frontend-ui` | `prose-standard`, `trim-reasoning-leakage` |
 | Review and land | `code-review`, `conventional-commit` | |
 | Record and reflect | `adr`, `adr-setup`, `adr-archive`, `canonical-docs`, `skill-authoring`, `retro` | |
+
+`code-review` covers both a requested change review and a whole-repository or folder audit.
 
 Typical next steps, all optional:
 

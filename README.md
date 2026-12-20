@@ -7,7 +7,7 @@
 
 [![skills.sh](https://skills.sh/b/Celec7/good-calls)](https://skills.sh/Celec7/good-calls)
 
-A collection of twenty independent skills that help coding agents make sound engineering decisions without imposing a workflow. Formerly Beyond Code.
+A collection of twenty-two independent skills that help coding agents make sound engineering decisions without imposing a workflow. Formerly Beyond Code.
 
 English | [中文](README_zh-CN.md)
 
@@ -83,9 +83,11 @@ Domain skills provide engineering methods across typical development phases.
 | --- | --- | --- |
 | [clarify](skills/clarify/SKILL.md) | Resolve consequential ambiguity in problems, outcomes, and scope | Automatic |
 | [codebase-design](skills/codebase-design/SKILL.md) | Place responsibility and complexity behind useful interfaces | Automatic |
+| [frontend-ui](skills/frontend-ui/SKILL.md) | Judge user-visible layout, reuse, interaction states, responsive behavior, and rendered evidence | Automatic |
 | [plan](skills/plan/SKILL.md) | Arrange verifiable slices, dependencies, and staged migrations | Automatic |
 | [tdd](skills/tdd/SKILL.md) | Build one behavior through red, green, and refactoring | Automatic |
 | [debug](skills/debug/SKILL.md) | Distinguish causes with evidence before repairing behavior | Automatic |
+| [performance](skills/performance/SKILL.md) | Measure and improve latency, throughput, memory, and resource use without unverified claims | Automatic |
 | [simplify](skills/simplify/SKILL.md) | Remove complexity only after understanding what it earns | Automatic |
 | [test-reliability](skills/test-reliability/SKILL.md) | Control timing, isolation, resource ownership, and teardown | Automatic |
 | [code-review](skills/code-review/SKILL.md) | Inspect requirements, implementation, and evidence independently | Automatic |

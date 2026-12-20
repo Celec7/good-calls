@@ -63,6 +63,45 @@ try {
 
 When late completion is possible, prove that disposal prevents it from mutating another test.
 
+## Make dates independent of the real clock
+
+When retention, relative age, date grouping, DST, or year boundaries are under test, freeze the clock at a fixture instant and set the timezone and locale explicitly. Restore all three in teardown.
+
+```ts
+const hadTz = Object.prototype.hasOwnProperty.call(process.env, 'TZ')
+const priorTz = process.env.TZ
+try {
+  process.env.TZ = 'UTC'
+  // Install a fake clock at the fixture instant before importing or calling code.
+  await clock.set('2024-02-29T23:30:00Z')
+  // Assert against explicit fixture timestamps, not values derived from the real date.
+} finally {
+  await clock.restore()
+  if (hadTz) process.env.TZ = priorTz
+  else delete process.env.TZ
+}
+```
+
+Never pair fixture timestamps with the uncontrolled real clock, and never commit expected values generated from the real date. Cover cutoff and boundary instants with separate fixtures instead of waiting for real time to pass.
+
+## Budget timeouts across the lane, hooks, and inner waits
+
+A test timeout can override rather than inherit the runner's lane budget. Budget setup, the test, teardown, and any inner wait together under the lane limit.
+
+```ts
+// Lane budget: 30s. Do not override a per-test timeout above the lane budget.
+const testTimeout = 20_000
+const innerTimeout = 8_000
+const outerWait = 12_000 // exceeds and bounds the inner timeout
+
+// The inner operation fails first; the outer wait reports it before teardown must run.
+await withTimeout(operation(), innerTimeout)
+await waitForCompletion({ timeout: outerWait })
+// teardown shares the same lane budget
+```
+
+If the runner's timeout is overridden, configure hooks under the same budget; otherwise the lane kills the job during teardown. When testing a timeout, the outer wait must exceed and bound the inner timeout so the inner failure is observed. Timeouts bound waits; they do not make assertions true.
+
 ## Respect platform-owned semantics
 
 - A restored `mtime` may not equal the value written (filesystem timestamp precision). Take the expected value from a fresh read when the assertion depends on it.

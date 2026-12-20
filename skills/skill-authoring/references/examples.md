@@ -65,3 +65,35 @@ A skill is prose until a test shows it changes behavior. Batch-authoring several
 **Right:** a formatter configuration or a lint rule, plus a skill only for the judgment the rule cannot express.
 
 Mechanical constraints belong in machines. Reserve skills for the calls a rule cannot make.
+
+## A gate that never fails
+
+**Wrong:** a checker tested only against valid input. Every run passes, and the checker may accept everything, including the cases the rule forbids.
+
+**Right:** a valid fixture and an invalid fixture that must fail the gate. Assert both outcomes, including the violation the invalid case must report.
+
+A checker without a rejected fixture has not shown that it can fail. Coverage or a green count proves only that the valid path ran.
+
+## Evidence scope
+
+**Wrong:** a unit fixture is labeled actual-surface verification; evidence from an earlier revision is reused after the code changes; a missing baseline is replaced with a plausible estimate.
+
+**Right:** name the evidence as fixture, partial, indirect, or direct; state the revision, environment, and inspected scope; retarget or discard evidence after a relevant edit; report the missing baseline as a gap.
+
+A fixture does not prove an actual user-visible surface. Stale evidence is not current evidence. A fabricated baseline turns an unverified claim into a false one.
+
+## Stopping at another owner
+
+**Wrong:** a planning skill decides which module owns state, or a design skill rewrites public copy.
+
+**Right:** the skill names the sub-decision, stops adjudicating it, and links the owner: a design skill for ownership, `prose-standard` for copy, or the project's approval owner for a release decision.
+
+A sub-decision has one owner. The current skill keeps its own judgment and hands the rest over by name.
+
+## Extend an owner before adding a skill
+
+**Wrong:** a new `public-content` skill for claims, examples, and screenshots, while `prose-standard` already owns the sentence and publication contract.
+
+**Right:** extend `prose-standard` with the recurring judgment, keep its calibration in `prose-standard/references/`, and link it from review.
+
+A parallel skill duplicates the owner and drifts. Add a skill only when no existing owner can carry the judgment.

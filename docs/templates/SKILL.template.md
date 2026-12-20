@@ -42,8 +42,10 @@ description: Use when <triggering conditions and observable symptoms>. Use <othe
 ## Validate and report
 
 - <Check or evidence to collect, resolved from the project's documented entry points>
-- Report what was executed and what remains unverified. Never describe a skipped or pending check as passing.
+- Report evidence scope, what was executed, and what remains unverified. A missing required surface or fixture is a gap; never describe a skipped or pending check as passing.
 
 ## References
+
+<!-- Link every references/ and templates/ resource directly from SKILL.md; no deep reference chains. -->
 
 - [<Title>](references/<file>.md)

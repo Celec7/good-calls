@@ -4,9 +4,9 @@ Standing orders for AI coding agents working in this repository.
 
 ## 1. Project Invariants
 
-- Good Calls is a collection of twenty independent, host-agnostic engineering skills.
+- Good Calls is a collection of twenty-two independent, host-agnostic engineering skills.
 - Better judgment, less ceremony: do not introduce mandatory workflow engines, centralized routers, CLI status ledgers, or rigid phase gates. Keep skills modular and decoupled.
-- All 20 skills live in `skills/<name>/SKILL.md`. Never hardcode the suite name inside an individual skill body.
+- All 22 skills live in `skills/<name>/SKILL.md`. Never hardcode the suite name inside an individual skill body.
 
 ## 2. Documentation Discipline
 

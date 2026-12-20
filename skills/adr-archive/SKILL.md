@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Archive Architecture Decision Records
 
-This skill is guidance, not a script. Audit and prune the active decision corpus without erasing historical rationale that can still guide work. Judge every record semantically; word count and age are not archival criteria.
+This skill is guidance, not a script. Audit and prune the active decision corpus without erasing historical rationale that can still guide work. Judge every record by future decision value; word count, age, and code footprint are not archival criteria.
 
 ## When not to use
 
@@ -25,24 +25,27 @@ Audit active decision records under `docs/agents/notes/` (or the project's ADR d
 
 ### Classify implemented records
 
-For each record in `docs/agents/notes/implemented/`:
-- **Delete mechanical notes:** delete records that only describe minor adjustments or purely mechanical refactors with unchanged behavior, and clean up inbound links. Substantive architectural, security, or boundary decisions do not qualify for deletion merely because their code footprint was small.
-- **Retain active notes:** keep records whose rationale, alternatives, negative guarantees, wire contracts, or reintroduction conditions continue to guide future changes.
-- **Archive historical decisions:** move substantive historical decisions that are complete and unlikely to guide future work to `docs/agents/notes/archived/`. Once moved, freeze the record as historical snapshot: do not alter its body or treat it as current authority. Update inbound links from active prose to cite current documentation or the archived snapshot explicitly.
+Classify implemented records by future decision value, not size, age, or code footprint. Retain lasting naming, compatibility, or ownership rules even from small mechanical changes; keep records whose rationale, alternatives, negative guarantees, wire contracts, or reintroduction conditions continue to guide future changes. Delete only records with no future decision value and repair or delete their inbound links. Archive historical decisions that are complete and unlikely to guide future work to `docs/agents/notes/archived/`.
 
 ### Handle proposed and rejected records
 
 - **Never archive a proposal:** keep live proposals under `proposed/`. If a proposal is no longer pursued, move it to `docs/agents/notes/rejected/` and append a one-line explanation to the status line: `**Status:** rejected: <concise reason>`.
-- **Retain rejections with lasting value:** keep rejected records when their reasoning prevents repeating a plausible, costly mistake. Delete rejections whose premises have become obsolete.
+- **Retain rejections with lasting value:** keep a rejected record only when the losing option remains a tempting, meaningful mistake and the note explains why it loses. Delete obsolete, superseded, or no-longer-plausible rejections and repair or delete their inbound links.
 
 ### Consolidate superseded records
 
-When a new decision fully absorbs an older record:
-1. Ensure the successor record preserves every unique rationale, alternative considered, and constraint from the older record.
-2. Repair all inbound links to target the successor.
-3. Remove or archive the superseded record in the same change.
+- **Full supersession:** ensure the successor preserves every unique proposition, rationale, alternative, and constraint from the older record; repair all inbound links to target the successor; archive or remove the superseded record in the same change.
+- **Partial supersession:** retain and cross-link both records, stating which part each owns. Do not archive or delete either while any part remains active.
+
+### Frozen archive semantics
+
+Once archived, never edit the record's body, translation, formatting, or outbound links. Active-prose inbound links point to current authority or explicitly to the archived snapshot, which is historical and not current authority. Do not claim archived outbound links are valid.
 
 ## Validate and report
 
-- Report records deleted, retained active, moved to rejected, and archived.
-- Confirm inbound links from active documentation are redirected or cleaned up.
+- Report records deleted, retained active, rejected kept or deleted, archived, and genuinely borderline cases with their word count and chosen outcome.
+- Report inbound-link status and do not claim archived outbound links are valid.
+
+## References
+
+- [Calibration](references/calibration.md)

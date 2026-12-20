@@ -348,7 +348,14 @@ class SuiteChecker:
                         "RESOURCE_UNLINKED",
                         entry,
                         f"resource {rel_resource} is not referenced in Markdown",
-                        "Link from SKILL.md or references.",
+                        "Link it directly from SKILL.md.",
+                    )
+                elif rel_resource not in text:
+                    self.warn(
+                        "RESOURCE_INDIRECT",
+                        entry,
+                        f"resource {rel_resource} is referenced only indirectly, not from SKILL.md",
+                        "Link it directly from SKILL.md.",
                     )
 
         self.check_links(skill_dir)

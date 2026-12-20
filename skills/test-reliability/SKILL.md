@@ -31,6 +31,12 @@ Prefer instance-local dependencies. When changing environment variables, working
 
 Wait for readiness, a handshake, a state transition, or an owned promise. Sleep only makes time pass. Use a timeout to bound a wait, not to make the assertion true. When time itself is under test, control the clock and restore it afterward.
 
+### Control dates and timeout budgets
+
+When expectations involve relative age, retention, date grouping, DST, or year boundaries, control the clock, timezone, and locale and restore them in teardown. Never combine fixture timestamps with an uncontrolled real clock, or commit expected values generated from the real clock.
+
+A test timeout can override rather than inherit the runner's lane budget. Configure setup and teardown under the same budget. When testing a timeout, the outer wait exceeds and bounds the inner timeout. Timeouts bound waits, not make assertions true.
+
 Cancellation starts cleanup; it does not prove completion. Await child exit, server close, and owned background work. Prove that late callbacks cannot mutate another test. Report cleanup failures rather than swallowing them or deleting resources owned by other work.
 
 ### Prove the mechanism
